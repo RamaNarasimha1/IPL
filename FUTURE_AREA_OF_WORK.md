@@ -73,3 +73,17 @@ Run `N = 20` auctions on the same CSV with fresh seeds and verify:
   - Add `is_overseas` and `overseas_slots_left` to `state_features()` and normalize `remaining_players / 400.0`.
 - **UI:** Show `✈ OS` badges on player cards/pool bar, `OS x/8` counters on all 10 franchise cards, and an Accelerated Round fast-forward mode for 400-lot auctions.
 
+---
+
+## 6. Recommended RL Architecture & Algorithms
+
+- **Recommended Primary Algorithm — PPO / MaskablePPO (Actor-Critic):**
+  - Handles the 5 discrete actions (`PASS`, `BID_1_STEP`, `BID_2_STEPS`, `BID_4_STEPS`, `BID_8_STEPS`) with action masking for budget, role-completion, and overseas caps.
+  - Uses a **2-layer MLP** (`~35 → 128 → 128 → 5` actor + `1` critic) with **GAE** and **per-lot shaping rewards** (`marginal_value / price` + role-gap completion) plus terminal Playing-11 / win rewards.
+- **Alternative Options:**
+  - **A2C:** Minimal step up from current REINFORCE (adds a Critic `V(s)` + per-lot rewards).
+  - **Double DQN (with Action Masking):** Sample-efficient value-based baseline, though less smooth in self-play than PPO.
+  - **Contextual Bandits (e.g., LinUCB / Strategy Selector):** Useful only as a per-lot baseline or high-level preset selector; plain stateless MABs cannot manage budget/overseas state across 70–400 lots.
+- **Multi-Agent Self-Play:** Train each personality (`Aggressive`, `Economist`, `Team Builder`, `Spoiler`) against a rotating pool of past checkpoints + rule bots so policies adapt across 7–10 team tables.
+
+
