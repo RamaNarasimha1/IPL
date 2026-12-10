@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mini IPL Auction · Local Mock</title>
+  <style>
+    :root { color-scheme: dark; --bg:#0c1118; --panel:#151e29; --panel2:#1b2735; --line:#2b3a4b; --text:#edf3fa; --muted:#a5b4c5; --accent:#62d4ae; --gold:#f2c66d; --red:#ff8d86; }
+    * { box-sizing:border-box; } body { margin:0; background:radial-gradient(ellipse at 20% 0%,#183044 0,transparent 42%),var(--bg); color:var(--text); font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif; }
+    button,input { font:inherit; } button { cursor:pointer; border:0; border-radius:9px; padding:11px 16px; color:#07140f; background:var(--accent); font-weight:750; } button.secondary { background:#314255;color:var(--text); } button.danger { background:#522d36;color:#ffd8d5; } button:disabled { opacity:.45;cursor:not-allowed; }
+    header { display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px max(22px,calc((100vw - 1220px)/2));border-bottom:1px solid var(--line);background:#0c1118dd;position:sticky;top:0;z-index:2;backdrop-filter:blur(12px); }
+    .brand { display:flex;align-items:center;gap:12px; }.mark { width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:var(--accent);color:#07231b;font-weight:900;font-size:19px; }.title { font-size:18px;font-weight:800; }.sub { color:var(--muted);font-size:12px; }.header-right { display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px; }
+    main { max-width:1220px;margin:24px auto;padding:0 20px 44px; }.progress { height:7px;background:#202b38;border-radius:9px;overflow:hidden;margin:14px 0 22px; }.progress span { height:100%;display:block;background:linear-gradient(90deg,#55bc96,#bbef8e);transition:width .3s; }
+    .pool-bar { background:#121b25;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:18px; }.pool-head { display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;font-size:11px;color:var(--muted); }.pool-head strong { color:var(--text);text-transform:uppercase;letter-spacing:.06em; }.pool-list { display:flex;flex-wrap:wrap;gap:6px; }.pool-chip { display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:99px;background:#1a2634;border:1px solid #2b3a4b;color:#c5d0dd;font-size:11px; }.pool-chip.current { background:#194235;border-color:var(--accent);color:#e8fff6;font-weight:750;box-shadow:0 0 0 1px #62d4ae55; }.pool-chip.next { background:#322816;border-color:var(--gold);color:#ffe9b0;font-weight:650; }.pool-chip.sold,.pool-chip.unsold { opacity:.48;text-decoration:line-through; }.pool-badge { font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;padding:1px 5px;border-radius:99px;background:#0d221b;color:var(--accent); }.pool-chip.next .pool-badge { background:#453516;color:var(--gold); }
+    .layout { display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,.9fr);gap:18px;align-items:start; }.panel { background:linear-gradient(145deg,#17212d,#121a24);border:1px solid var(--line);border-radius:15px;padding:20px;box-shadow:0 14px 36px #0002; }.panel h2,.panel h3 { margin:0 0 14px; }.eyebrow { color:var(--accent);text-transform:uppercase;font-size:11px;letter-spacing:.11em;font-weight:800; }.lot-head { display:flex;justify-content:space-between;gap:14px;align-items:flex-start; }.player-name { font-size:30px;font-weight:850;line-height:1.12;margin:5px 0 6px; }.tag { display:inline-flex;padding:4px 9px;border-radius:99px;background:#233646;color:#c5e9dc;font-size:12px;margin-right:5px; }.rating { border-radius:13px;background:#203b3b;border:1px solid #316452;padding:10px 14px;text-align:center;min-width:85px; }.rating strong { display:block;font-size:23px;color:#82e3bd; }.rating span {font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em; }
+    .rating-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:18px 0; }.rating-cell { background:#101822;border:1px solid #263444;border-radius:9px;padding:10px 11px; }.rating-cell span { display:block;color:var(--muted);font-size:11px; }.rating-cell strong { font-size:16px; }
+    .stats-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0}.stats-card{background:#101822;border:1px solid #263444;border-radius:9px;padding:10px 11px}.stats-card b{display:block;color:var(--accent);font-size:11px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px}.stats-card span{display:block;color:#c5d0dd;font-size:12px;line-height:1.7}.rating-note{font-size:11px;color:var(--muted);margin-top:-8px}.rule-list{display:grid;gap:5px;margin-top:7px}
+    .live-board { margin-top:17px;padding:15px;background:#10221f;border:1px solid #34705b;border-radius:12px; }.live-board.other-leading {background:#292319;border-color:#9c7834}.live-board-head { display:flex;justify-content:space-between;align-items:center;gap:12px; }.live-price { font-size:24px;font-weight:900;margin-top:3px;color:#9af0cd }.live-board.other-leading .live-price {color:#ffe08a}.live-leader { color:#c3e9d8;font-size:12px; }.live-board.other-leading .live-leader {color:#ffe8b2}.bid-origin {display:inline-block;margin-left:5px;padding:2px 6px;border-radius:99px;background:#27604d;color:#c9f8e7;font-size:10px;letter-spacing:.04em}.other-leading .bid-origin {background:#775b24;color:#fff0be}.turn-timer { min-width:78px;text-align:center;padding:7px 11px;border-radius:10px;background:#293746;border:1px solid #4d6174; }.turn-timer span { display:block;font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em; }.turn-timer strong {font-size:23px;font-variant-numeric:tabular-nums}.turn-timer.low {color:var(--red);border-color:#a6504b;background:#3c2428}.live-action-list {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:12px;max-height:140px;overflow:auto}.live-action {display:flex;justify-content:space-between;gap:8px;border-radius:8px;background:#0a1715;padding:8px 10px;font-size:12px}.live-action.bid {border-left:3px solid var(--accent)}.live-action.pass {border-left:3px solid #657486;color:var(--muted)}.live-action strong {color:var(--text)}.no-actions {color:var(--muted);font-size:12px}
+    .bidbox { display:flex;flex-wrap:wrap;align-items:end;gap:10px;background:#101822;border:1px solid #263444;border-radius:11px;padding:14px;margin-top:16px; }.bidbox label { display:grid;gap:5px;color:var(--muted);font-size:12px; }.bidbox input { width:155px;border:1px solid #405266;background:#0c121a;color:var(--text);border-radius:8px;padding:10px; }.status { color:var(--muted);min-height:24px;margin-top:11px; }.status.error { color:var(--red); }.banner { color:var(--gold);font-weight:750;font-size:16px;padding:14px;background:#342c1c;border-radius:10px; }
+    .teams { display:grid;grid-template-columns:repeat(2,1fr);gap:10px; }.team { padding:13px;background:#101822;border:1px solid #263444;border-radius:11px; }.team.you { border-color:#4da989;box-shadow:inset 0 0 0 1px #4da989; }.team.leading { border-color:var(--gold);box-shadow:0 0 0 1px #f2c66d55; }.team.you.leading {border-color:var(--accent);box-shadow:0 0 0 1px #62d4ae66}.team-top { display:flex;justify-content:space-between;gap:8px;font-weight:750; }.budget { color:var(--accent);font-variant-numeric:tabular-nums; }.team-meta { font-size:12px;color:var(--muted);margin:7px 0; }.team-players { color:#c5d0dd;font-size:11px;line-height:1.6; }.winner {font-size:12px;color:var(--gold);}.leader-badge {display:inline-block;padding:2px 6px;border-radius:99px;background:#775b24;color:#fff0be;font-size:9px;font-weight:800;letter-spacing:.04em;margin-top:3px}.team.you .leader-badge {background:#27604d;color:#c9f8e7}
+    .side { display:grid;gap:18px; }.activity { display:grid;gap:7px;max-height:370px;overflow:auto; }.activity-row { display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #283543;font-size:12px; }.activity-row span:last-child { color:var(--muted);text-align:right; }.feed {display:grid;gap:6px;font-size:12px;color:var(--muted);}.feed strong{color:#e6edf4}.rules {font-size:12px;color:var(--muted);line-height:1.8;}.rules b{color:var(--text)}
+    .modal-backdrop {display:none;position:fixed;inset:0;background:#0009;z-index:5;place-items:center;padding:20px;}.modal {width:min(420px,100%);background:#17212d;border:1px solid var(--line);padding:22px;border-radius:14px;}.modal h2{margin:0 0 14px}.modal input,.modal select{width:100%;padding:11px;border-radius:8px;border:1px solid #405266;background:#0c121a;color:white;margin-bottom:12px;}.modal-actions{display:flex;justify-content:flex-end;gap:9px;}
+    @media(max-width:850px){.layout{grid-template-columns:1fr}.side{grid-template-columns:1fr 1fr}} @media(max-width:560px){header{padding:12px 14px}.header-right{gap:6px}main{padding:0 12px 30px}.panel{padding:15px}.player-name{font-size:25px}.teams{grid-template-columns:1fr}.side{grid-template-columns:1fr}.rating-grid{gap:6px}.rating-cell{padding:8px}.stats-grid{grid-template-columns:1fr}.live-action-list{grid-template-columns:1fr}}
+    html,body { width:100%;max-width:100%;overflow-x:hidden; }
+    main { padding-bottom:190px; }
+    .layout > *, .panel, .team, .live-board { min-width:0; }
+    .team-players, .rules, .rating-note { overflow-wrap:anywhere; }
+    .live-action-list { display:grid;grid-template-columns:1fr;gap:7px;max-height:min(300px,38vh);overflow:auto;scroll-behavior:smooth;padding-right:3px; }
+    .live-action { display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:9px;padding:10px 11px;border:1px solid #24332f;border-left:3px solid #657486; }
+    .live-action.bid { border-left-color:var(--accent); }.live-action.latest { background:#17372f;border-color:#398568;box-shadow:0 0 0 1px #62d4ae22; }
+    .event-index { display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#1b2933;color:var(--muted);font-size:11px;font-weight:800; }
+    .live-action.bid .event-index { background:#205744;color:#c9f8e7; }
+    .event-copy { display:grid;gap:1px;min-width:0; }.event-copy strong { color:var(--text);font-size:12px; }.event-copy span { color:#c5d0dd;font-size:12px; }.event-copy small { color:var(--muted);font-size:10px;line-height:1.35;overflow-wrap:anywhere; }
+    .event-amount { color:var(--accent);font-size:12px;font-weight:800;white-space:nowrap; }.live-action.pass .event-amount { color:var(--muted); }
+    .timeline-heading { display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:13px;color:var(--muted);font-size:11px; }.timeline-live { color:var(--accent);font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.06em; }
+    .action-dock { position:fixed;left:0;right:0;bottom:0;z-index:4;padding:10px 18px calc(10px + env(safe-area-inset-bottom));background:#0c1118f5;border-top:1px solid #354456;box-shadow:0 -12px 35px #0008;backdrop-filter:blur(16px); }
+    .action-dock[hidden] { display:none; }
+    .actionbar-inner { max-width:1220px;margin:0 auto;display:grid;grid-template-columns:minmax(190px,1fr) minmax(150px,190px) minmax(170px,220px) auto auto;align-items:center;gap:11px; }
+    .actionbar-inner.waiting { grid-template-columns:minmax(0,1fr) minmax(150px,220px); }
+    .actionbar-inner.waiting .dock-waiting { grid-column:1; }
+    .actionbar-inner.waiting .dock-summary { grid-column:2; }
+    .dock-summary { min-width:0; }.dock-summary .eyebrow { font-size:10px; }.dock-price { font-size:22px;line-height:1.15;font-weight:900;color:#9af0cd;font-variant-numeric:tabular-nums; }.dock-leader { color:var(--muted);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis; }
+    .dock-bid-label { display:grid;gap:4px;color:var(--muted);font-size:11px;font-weight:700; }.dock-bid-input { width:100%;min-width:0;height:50px;border:1px solid #536b80;background:#0a1119;color:var(--text);border-radius:10px;padding:10px 12px;font-size:18px;font-weight:800;font-variant-numeric:tabular-nums; }
+    .dock-button { height:52px;min-width:128px;padding:0 18px;border-radius:11px;font-size:15px;box-shadow:0 4px 16px #0004; }.dock-button.primary { background:linear-gradient(135deg,#73e3bb,#9af0cd); }.dock-button.pass { background:#2a3949;color:var(--text);border:1px solid #465a6e; }.dock-button:disabled { box-shadow:none; }
+    .dock-timer { min-width:74px;text-align:center;padding:5px 8px;border:1px solid #4d6174;border-radius:10px;background:#293746;color:var(--text); }.dock-timer span { display:block;color:var(--muted);font-size:9px;text-transform:uppercase;letter-spacing:.06em; }.dock-timer strong { display:block;font-size:23px;line-height:1.2;font-variant-numeric:tabular-nums; }.dock-timer.low { color:var(--red);border-color:#a6504b;background:#3c2428; }
+    .dock-waiting { grid-column:1/-1;display:flex;align-items:center;gap:12px;min-height:52px; }.wait-spinner { width:22px;height:22px;flex:none;border:3px solid #435466;border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite; }.wait-copy { min-width:0;display:grid;gap:2px; }.wait-copy strong { color:var(--text);font-size:14px; }.wait-copy span { color:var(--muted);font-size:12px; }.dock-status { max-width:1220px;margin:5px auto 0;color:var(--muted);font-size:11px;min-height:15px; }.dock-status.error { color:var(--red); }
+    @keyframes spin { to { transform:rotate(360deg); } }
+    @media(max-width:850px) { .actionbar-inner { grid-template-columns:minmax(0,1fr) 95px minmax(140px,180px) auto; }.dock-summary { grid-column:1; }.dock-bid-label { grid-column:1; }.dock-timer { grid-column:2;grid-row:1; }.dock-button.primary { grid-column:3;grid-row:1/3; }.dock-button.pass { grid-column:4;grid-row:1/3;min-width:90px; } }
+    @media(max-width:560px) {
+      header { flex-wrap:wrap;gap:8px;padding:10px 12px; }.brand { flex:1;min-width:0; }.mark { flex:none;width:34px;height:34px;font-size:16px; }.title { font-size:15px; }.brand .sub { font-size:10px; }.header-right { margin-left:auto; }.header-right span { max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px; }.header-right button { padding:8px 10px;font-size:12px; }
+      main { margin:12px auto 0;padding:0 10px 205px; }.layout { gap:12px; }.panel { padding:13px;border-radius:13px; }.player-name { font-size:23px; }.lot-head { gap:8px; }.rating { min-width:70px;padding:7px 9px; }.rating strong { font-size:20px; }.rating span { font-size:8px; }.tag { font-size:10px;padding:4px 7px; }.live-board { padding:11px; }.live-price { font-size:21px; }.live-action-list { max-height:250px; }
+      .action-dock { padding:8px 10px calc(8px + env(safe-area-inset-bottom)); }.actionbar-inner { grid-template-columns:minmax(0,1fr) 72px;gap:7px 8px; }.dock-summary { grid-column:1;grid-row:1; }.dock-price { font-size:19px; }.dock-leader { font-size:10px; }.dock-timer { grid-column:2;grid-row:1;min-width:0;padding:3px 5px; }.dock-timer strong { font-size:20px; }.dock-bid-label { grid-column:1;grid-row:2; }.dock-bid-input { height:48px;font-size:18px; }.dock-button.primary { grid-column:2;grid-row:2;min-width:0;width:100%;height:48px;padding:0 6px;font-size:13px; }.dock-button.pass { grid-column:1/-1;grid-row:3;min-width:0;width:100%;height:42px; }.dock-waiting { min-height:54px; }.actionbar-inner.waiting { grid-template-columns:minmax(0,1fr) 72px; }.actionbar-inner.waiting .dock-waiting { grid-column:1;grid-row:1; }.actionbar-inner.waiting .dock-summary { grid-column:2;grid-row:1; }.wait-copy strong { font-size:13px; }.wait-copy span { font-size:11px; }.dock-status { font-size:10px;min-height:13px; }
+    }
+  </style>
+</head>
+<body>
+  <header><div class="brand"><div class="mark">IPL</div><div><div class="title">Mini IPL Auction</div><div class="sub">Local mock · 7 teams (you + 6 bots)</div></div></div><div class="header-right"><span id="seedLabel">Seed 42</span><button class="secondary" onclick="openNewGame()">New auction</button></div></header>
+  <main>
+    <div class="sub" id="progressLabel">Loading auction…</div><div class="progress"><span id="progressBar" style="width:0%"></span></div>
+    <section class="pool-bar" id="poolBar" hidden></section>
+    <div class="layout">
+      <section class="panel" id="lotPanel"></section>
+      <aside class="side">
+        <section class="panel"><h3>Franchises</h3><div class="teams" id="teams"></div></section>
+        <section class="panel"><h3>Latest results</h3><div class="feed" id="results"></div></section>
+        <section class="panel rules"><b>Auction rules</b><div class="rule-list"><span>Starting purse: <b>₹50 Cr per team</b> · squad: <b>9–11 players</b></span><span>Opening price by career score: <b>below 70 → ₹0.20 Cr · 70–79 → ₹1 Cr · 80+ → ₹2 Cr</b></span><span>Raise: <b>₹10L</b> below ₹2 Cr · <b>₹20L</b> from ₹2 Cr to below ₹5 Cr · <b>₹25L</b> from ₹5 Cr</span><span>Common clock: <b>5 seconds</b>, resets to 5s whenever any team bids</span><span>7 franchises (you + 6 AI teams including 2 split-personality spoilers) bidding on a shared live floor.</span></div><hr style="border-color:var(--line);margin:13px 0"><b>How the career scores work</b><div class="rule-list"><span>Batting: runs 40% · average 35% · strike rate 25%</span><span>Bowling: wickets 40% · economy 25% · bowling average 20% · bowling strike rate 15%</span><span>Scores start from percentiles within this player pool. Rate stats are neutral for short samples (&lt;10 batting innings or &lt;20 bowling overs).</span><span>Overall blend: batter = batting · bowler = bowling · all-rounder = 55% batting + 45% bowling · wicketkeeper = 75% batting + 25% fielding.</span><span>Final overall score = 25 + 0.9 × role blend, capped at 100. No IPL appearance = 0.</span><span>Bot score views vary by up to ±10%; your stats and score are exact.</span></div></section>
+      </aside>
+    </div>
+  </main>
+  <section class="action-dock" id="actionDock" aria-live="polite" hidden></section>
+  <div class="modal-backdrop" id="newGameModal"><div class="modal"><h2>Start a fresh auction</h2><label class="sub" for="botModeInput">Bot engine</label><select id="botModeInput"><option value="rules">Rule-based bots (Aggressive, Economist, Team Builder)</option><option value="rl">Trained RL bots (REINFORCE policies)</option></select><label class="sub" for="seedInput">Seed (leave blank for a fresh random order and bot bias)</label><input id="seedInput" type="number" placeholder="Random"><div class="modal-actions"><button class="secondary" onclick="closeNewGame()">Cancel</button><button onclick="newGame()">Start auction</button></div></div></div>
+  <script>
+    let busy=false, expiryCheckPending=false, lastStateFingerprint='', currentBotMode='rules';
+    const money = v => v == null ? '—' : `₹${Number(v).toFixed(2)} Cr`;
+    const stat = (v,d=1) => v == null ? '—' : Number(v).toFixed(d);
+    const safe = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const stateFingerprint = s => JSON.stringify({seed:s.seed,bot_mode:s.bot_mode,finished:s.finished,lots_done:s.lots_done,current:s.current,teams:s.teams,recent_results:s.recent_results,notice:s.notice});
+    async function api(path,data){const response=await fetch(path,{method:data?'POST':'GET',headers:data?{'Content-Type':'application/json'}:{},body:data?JSON.stringify(data):undefined});const result=await response.json();if(!response.ok)throw new Error(result.error||'Request failed');return result;}
+    function render(s){
+      lastStateFingerprint=stateFingerprint(s);
+      if(s.bot_mode) currentBotMode=s.bot_mode;
+      document.getElementById('seedLabel').textContent=`Seed ${s.seed} · ${s.bot_mode==='rl'?'RL bots':'Rule bots'}`;
+      document.getElementById('progressLabel').textContent=`Lots completed: ${s.lots_done} / ${s.total_lots}`;
+      document.getElementById('progressBar').style.width=`${Math.round(100*s.lots_done/s.total_lots)}%`;
+      const lot=document.getElementById('lotPanel');
+      const poolBar=document.getElementById('poolBar');
+      if(s.finished||!s.current?.pool?.length){
+        poolBar.hidden=true; poolBar.innerHTML='';
+      }else{
+        poolBar.hidden=false;
+        const chips=s.current.pool.map(item=>{
+          const badge=item.state==='current'?'<span class="pool-badge">Now</span>':item.state==='next'?'<span class="pool-badge">Next</span>':'';
+          return `<span class="pool-chip ${safe(item.state)}" title="${safe(item.role)}">${badge}${safe(item.name)}</span>`;
+        }).join('');
+        poolBar.innerHTML=`<div class="pool-head"><strong>Current pool · ${safe(s.current.round)}</strong><div style="display:flex;align-items:center;gap:10px"><span>Green = On block · Gold = Next up</span><button class="secondary" style="padding:4px 10px;font-size:11px;border-radius:7px" onclick="submitAction('skip_pool')" ${(s.current.human_skipped_pool||s.current.leader_id==='T1')?'disabled':''}>${s.current.human_skipped_pool?'Pool skipped':'Skip pool'}</button></div></div><div class="pool-list">${chips}</div>`;
+      }
+      if(s.finished){
+        const ordered=[...s.teams].sort((a,b)=>(b.score||0)-(a.score||0));
+        const sum=s.summary||{};
+        const awards=`<div class="stats-grid" style="margin-bottom:16px">
+          <div class="stats-card"><b>Lots summary</b><span>${sum.sold??0} sold · ${sum.unsold??0} unsold</span></div>
+          <div class="stats-card"><b>Top buy</b><span>${sum.top_buy?`${safe(sum.top_buy.player)} → ${safe(sum.top_buy.winner)} (${money(sum.top_buy.price)})`:'—'}</span></div>
+          <div class="stats-card"><b>Best value pick</b><span>${sum.best_value?`${safe(sum.best_value.player)} (${sum.best_value.overall} pts @ ${money(sum.best_value.price)}, ${safe(sum.best_value.winner)})`:'—'}</span></div>
+        </div>`;
+        const rows=ordered.map((t,i)=>`<div class="team ${t.id==='T1'?'you':''}" style="margin-bottom:10px">
+          <div class="team-top"><span><strong>#${i+1} ${safe(t.name)}${t.id==='T1'?' · YOU':''}</strong></span><span class="budget">${t.score==null?'No valid 7':`${t.score.toFixed(1)} pts`}</span></div>
+          <div class="team-meta">${t.squad_size} players · spent ${money(t.spent)} · left ${money(t.remaining)}${t.value_per_cr?` · ${t.value_per_cr} pts/Cr`:''}<br>${t.validation.length?`<em style="color:var(--red)">${safe(t.validation.join('; '))}</em>`:'<span style="color:var(--accent)">Valid squad & Playing 7</span>'}</div>
+          ${t.best_seven?.length?`<div class="team-players"><b>Best 7:</b> ${safe(t.best_seven.join(', '))}</div>`:''}
+          ${t.bench?.length?`<div class="team-players" style="color:var(--muted)"><b>Bench:</b> ${safe(t.bench.join(', '))}</div>`:''}
+        </div>`).join('');
+        lot.innerHTML=`<div class="eyebrow">Auction complete</div><h2 style="font-size:27px;margin:5px 0 12px">Final standings & Best Playing 7</h2>${awards}<div style="max-height:560px;overflow:auto;padding-right:4px">${rows}</div><div style="margin-top:16px"><button onclick="openNewGame()">Run another mock</button></div>`;
+      }else{
+        const p=s.current; const isBidding=p.status==='bidding';
+        const ratingCells=Object.entries(p.ratings).map(([k,v])=>`<div class="rating-cell"><span>${safe(k)}</span><strong>${v.toFixed(1)} / 100</strong></div>`).join('');
+        const stats=p.stats;
+        const statsPanel=stats?`<div class="stats-grid"><div class="stats-card"><b>IPL batting · career</b><span>${stats.batting_innings} innings · ${stats.runs} runs · ${stats.balls_faced} balls</span><span>Average ${stat(stats.average,2)} · Strike rate ${stat(stats.strike_rate,2)} · High ${stats.high_score}</span><span>${stats.fours} fours · ${stats.sixes} sixes · ${stats.fifties} fifties · ${stats.hundreds} hundreds</span></div><div class="stats-card"><b>IPL bowling · career</b><span>${stat(stats.overs_bowled,1)} overs · ${stats.wickets} wickets</span><span>Economy ${stat(stats.economy,2)} · Average ${stat(stats.bowling_average,2)} · Strike rate ${stat(stats.bowling_strike_rate,2)}</span></div><div class="stats-card"><b>IPL fielding · career</b><span>${stats.catches} catches · ${stats.run_outs} run-outs · ${stats.stumpings} stumpings</span></div></div><div class="sub">Career totals through IPL 2026 · Source: Cricsheet-derived stats</div>`:'<div class="sub">Legacy synthetic ratings are loaded. Restart with the default real-stats player pool to use career IPL stats.</div>';
+        const liveActions=p.actions.map((a,i)=>`<div class="live-action ${a.action==='BID'?'bid':'pass'} ${i===p.actions.length-1?'latest':''}"><span class="event-index">${i+1}</span><div class="event-copy"><strong>${safe(a.team)}</strong><span>${a.action==='BID'?'raised the bid':'passed'}</span>${a.reason?`<small>${safe(a.reason)}</small>`:''}</div><span class="event-amount">${a.amount?money(a.amount):'—'}</span></div>`).join('');
+        const displayedLot=s.lots_done+(isBidding?1:0);
+        lot.innerHTML=`<div class="lot-head"><div><div class="eyebrow">Round ${safe(p.round)} · Lot ${displayedLot} of ${s.total_lots}</div><div class="player-name">${safe(p.player)}</div><span class="tag">${safe(p.role)}</span><span class="tag">Base ${money(p.base_price)}</span></div><div class="rating"><strong>${p.overall.toFixed(1)}</strong><span>Career score / 100</span></div></div>
+          <div class="live-board ${p.leader_id&&p.leader_id!=='T1'?'other-leading':''}"><div class="live-board-head"><div><div class="eyebrow">${p.current_bid?`Current bid · ${p.leader_id==='T1'?'YOUR TEAM':safe(p.leader)+' LEADS'}`:'Opening bid'}</div><div class="live-price">${p.current_bid?money(p.current_bid):money(p.base_price)}</div><div class="live-leader">${p.leader_id==='T1'?'Your team is leading':p.leader?`${safe(p.leader)} is leading`:'Opening bid is available'}${p.current_bid?` · next raise ${money(p.minimum_increment)}`:''}</div></div></div><div class="timeline-heading"><strong>Bidding activity</strong><span class="timeline-live">${isBidding?(p.leader_id==='T1'?'YOU LEAD':'LIVE'):'LOT CLOSED'}</span></div><div class="live-action-list" id="liveActionList">${liveActions||'<div class="no-actions">No bids yet · opening price is available</div>'}</div></div>
+          <div class="eyebrow" style="margin-top:18px">Career-derived scores · 0–100</div><div class="rating-grid">${ratingCells}</div><div class="rating-note">${safe(s.data_source)}. Ratings shown here are your exact values; each bot gets its own ±10% perception noise.</div>${statsPanel}${s.notice?`<div class="status">${safe(s.notice)}</div>`:''}`;
+        const timeline=document.getElementById('liveActionList'); if(timeline) timeline.scrollTop=timeline.scrollHeight;
+      }
+      renderActionDock(s);
+      document.getElementById('teams').innerHTML=s.teams.map(t=>`<div class="team ${t.id==='T1'?'you':''} ${s.current?.leader_id===t.id?'leading':''}"><div class="team-top"><span>${safe(t.name)}${t.id==='T1'?' · YOU':''}</span><span class="budget">${money(t.remaining)}</span></div>${s.current?.leader_id===t.id?`<div class="leader-badge">${t.id==='T1'?'YOUR BID IS LEADING':'CURRENT HIGH BID'}</div>`:''}<div class="team-meta">${t.squad_size} players · spent ${money(t.spent)}<br>Bat ${t.counts.batting} · Bowl ${t.counts.bowling} · WK ${t.counts.keepers}</div><div class="team-players">${t.squad.length?safe(t.squad.join(', ')):'No players yet'}</div></div>`).join('');
+      document.getElementById('results').innerHTML=s.recent_results.length?[...s.recent_results].reverse().map(r=>`<div><strong>${safe(r.player)}</strong> · ${r.status==='sold'?`${safe(r.winner)} ${money(r.price)}`:'unsold'}</div>`).join(''):'<span>No lots completed yet.</span>';
+    }
+    function renderActionDock(s){
+      const dock=document.getElementById('actionDock');
+      if(s.finished||!s.current){dock.hidden=true;dock.innerHTML='';return;}
+      const p=s.current, isBidding=p.status==='bidding', youLead=p.leader_id==='T1';
+      const currentPrice=p.current_bid||p.base_price;
+      const leader=youLead?'Your team is leading':p.leader?`${p.leader} is leading`:'Opening price';
+      const summary=`<div class="dock-summary"><div class="eyebrow">${p.current_bid?'Current high bid':'Opening price'}</div><div class="dock-price">${money(currentPrice)}</div><div class="dock-leader">${safe(leader)}${p.current_bid?` · next raise ${money(p.minimum_increment)}`:''}</div></div>`;
+      const timer=isBidding?`<div class="dock-timer" id="turnTimer" data-deadline="${p.deadline_at||''}"><span>Hammer in</span><strong>5s</strong></div>`:'';
+      if(isBidding&&!p.human_opted_out){
+        let statusMsg;
+        if(youLead) statusMsg='Your bid is leading · timer resets to 5s if a bot raises.';
+        else if(p.can_bid) statusMsg='Open floor · bid anytime before the 5s clock hits 0. Any bid resets the clock.';
+        else statusMsg='Your purse or squad limit cannot cover the next legal bid.';
+        dock.innerHTML=`<div class="actionbar-inner">${summary}<label class="dock-bid-label" for="bidAmount">Your bid · ₹ Cr<span class="sub">${p.minimum_bid?`Minimum ${money(p.minimum_bid)}`:(youLead?'You lead':'Unavailable')}</span><input class="dock-bid-input" id="bidAmount" type="number" inputmode="decimal" min="${p.minimum_bid||0}" step="0.01" value="${p.minimum_bid||''}" ${p.can_bid?'':'disabled'} aria-label="Bid amount in crore"></label>${timer}<button class="dock-button primary" onclick="submitAction('bid')" ${p.can_bid?'':'disabled'}>Place bid</button><button class="dock-button pass" onclick="submitAction('skip')" ${youLead?'disabled':''} title="Sit out the rest of this player">Skip lot</button></div><div class="dock-status" id="status">${s.notice?safe(s.notice):statusMsg}</div>`;
+      }else{
+        let headline,detail;
+        if(p.human_skipped_pool){headline=`Skipped ${safe(p.round)}`;detail='Bots are fast-forwarding the remaining players in this pool.';}
+        else if(p.human_opted_out){headline='You skipped this player';detail='Bots are finishing the lot on the shared clock.';}
+        else{headline='Lot is closing';detail='Loading the next player…';}
+        dock.innerHTML=`<div class="actionbar-inner waiting"><div class="dock-waiting"><span class="wait-spinner"></span><div class="wait-copy"><strong>${headline}</strong><span>${detail}</span></div></div>${timer||summary}</div><div class="dock-status" id="status">${s.notice?safe(s.notice):'Watching the bidding activity above update live.'}</div>`;
+      }
+      dock.hidden=false;
+    }
+    async function refresh(){if(busy)return;try{const state=await api('/api/state');if(stateFingerprint(state)!==lastStateFingerprint)render(state);}catch(e){const status=document.getElementById('status');if(status){status.textContent=e.message;status.classList.add('error');}}}
+    function tickTimer(){const el=document.getElementById('turnTimer');if(!el)return;const deadline=Number(el.dataset.deadline);if(!Number.isFinite(deadline)||deadline<=0)return;const remaining=Math.max(0,Math.ceil(deadline-Date.now()/1000));el.querySelector('strong').textContent=`${remaining}s`;el.classList.toggle('low',remaining<=2);if(remaining===0&&!expiryCheckPending){expiryCheckPending=true;refresh().finally(()=>{expiryCheckPending=false;});}}
+    async function submitAction(action){if(busy)return;busy=true;const status=document.getElementById('status');if(status)status.textContent=action==='bid'?'Bid submitted · bots will act one at a time…':'Pass submitted · watching the remaining bids…';try{const amount=document.getElementById('bidAmount')?.value;render(await api('/api/action',{action,amount}));}catch(e){if(status){status.textContent=e.message;status.classList.add('error');}else alert(e.message);}finally{busy=false;}}
+    function openNewGame(){document.getElementById('botModeInput').value=currentBotMode;document.getElementById('newGameModal').style.display='grid';}
+    function closeNewGame(){document.getElementById('newGameModal').style.display='none';}
+    async function newGame(){if(busy)return;busy=true;try{const raw=document.getElementById('seedInput').value;const bot_mode=document.getElementById('botModeInput').value;render(await api('/api/new',{seed:raw===''?null:Number(raw),bot_mode}));closeNewGame();}catch(e){alert(e.message);}finally{busy=false;}}
+    setInterval(tickTimer,100);
+    setInterval(refresh,250);
+    refresh();
+  </script>
+</body>
+</html>

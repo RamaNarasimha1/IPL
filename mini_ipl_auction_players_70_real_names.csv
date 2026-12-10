@@ -1,0 +1,71 @@
+player_id,auction_lot,auction_round,player_name,primary_role,specialism,batting_capable,bowling_capable,is_wicketkeeper,simulated_age,simulated_experience_years,batting_rating_synthetic,bowling_rating_synthetic,fielding_rating_synthetic,consistency_rating_synthetic,recent_form_rating_synthetic,potential_rating_synthetic,overall_rating_synthetic,base_price_cr_synthetic,data_status
+P001,1,R1 - Marquee,Virat Kohli,Batsman,Middle-order,True,False,False,36,11,87,17,77,64,71,64,79,5.9,REAL PLAYER NAME; ALL NUMERIC ATTRIBUTES ARE SYNTHETIC
+P002,2,R1 - Marquee,Rohit Sharma,Batsman,Opener,True,False,False,36,9,92,7,90,89,94,81,85,2.2,REAL PLAYER NAME; ALL NUMERIC ATTRIBUTES ARE SYNTHETIC
+P003,3,R1 - Marquee,Shubman Gill,Batsman,Middle-order,True,False,False,31,14,75,12,86,85,45,69,71,10.5,REAL PLAYER NAME; ALL NUMERIC ATTRIBUTES ARE SYNTHETIC
+P004,4,R1 - Marquee,Jasprit Bumrah,Bowler,Fast-medium,False,True,False,34,11,31,80,87,57,67,69,75,10.9,REAL PLAYER NAME; ALL NUMERIC ATTRIBUTES ARE SYNTHETIC
+P005,5,R1 - Marquee,Mohammed Shami,Bowler,Fast,False,True,False,31,8,35,78,84,61,61,54,74,15.5,REAL PLAYER NAME; ALL NUMERIC ATTRIBUTES ARE SYNTHETIC
+P006,6,R1 - Marquee,Mohammed Siraj,Bowler,Fast-medium,False,True,False,34,14,32,83,91,67,56,46,79,3.4,REAL PLAYER NAME; ALL NUMERIC ATTRIBUTES ARE SYNTHETIC
+P007,7,R1 - Marquee,Hardik Pandya,All-rounder,Batting all-rounder,True,True,False,35,11,68,86,69,75,48,75,77,2.9,REAL PLAYER NAME; ALL NUMERIC ATTRIBUTES ARE SYNTHETIC
+P008,8,R1 - Marquee,Ravindra Jadeja,All-rounder,Bowling all-rounder,True,True,False,31,12,70,83,63,70,54,59,76,16.0,REAL PLAYER NAME; ALL NUMERIC ATTRIBUTES ARE SYNTHETIC
+P009,9,R1 - Marquee,MS Dhoni,Wicketkeeper,Middle-order keeper,True,False,True,35,8,69,4,91,67,45,59,71,11.1,REAL PLAYER NAME; ALL NUMERIC ATTRIBUTES ARE SYNTHETIC
+P010,10,R1 - Marquee,Rishabh Pant,Wicketkeeper,Middle-order keeper,True,False,True,35,10,89,2,63,80,63,70,83,9.5,REAL PLAYER NAME; ALL NUMERIC ATTRIBUTES ARE SYNTHETIC
+P011,11,R2 - Specialist batters,Suryakumar Yadav,Batsman,Opener,True,False,False,28,3,83,11,72,61,55,76,75,1.7,REAL PLAYER NAME; ALL NUMERIC ATTRIBUTES ARE SYNTHETIC
+P012,12,R2 - Specialist batters,Yashasvi Jaiswal,Batsman,Finisher,True,False,False,34,9,97,14,66,77,76,83,87,7.6,REAL PLAYER NAME; ALL NUMERIC ATTRIBUTES ARE SYNTHETIC
+P013,13,R2 - Specialist batters,Ruturaj Gaikwad,Batsman,Finisher,True,False,False,28,8,80,4,74,62,52,79,72,5.1,REAL PLAYER NAME; ALL NUMERIC ATTRIBUTES ARE SYNTHETIC
+P014,14,R2 - Specialist batters,Shreyas Iyer,Batsman,Finisher,True,False,False,25,7,86,2,86,91,70,81,80,10.9,REAL PLAYER NAME; ALL NUMERIC ATTRIBUTES ARE SYNTHETIC
+P015,15,R2 - Specialist batters,Rinku Singh,Batsman,Middle-order,True,False,False,25,10,76,18,81,61,52,84,71,2.9,REAL PLAYER NAME; ALL NUMERIC ATTRIBUTES ARE SYNTHETIC
+P016,16,R2 - Specialist batters,Tilak Varma,Batsman,Finisher,True,False,False,31,10,97,4,62,56,63,90,84,7.7,REAL PLAYER NAME; ALL NUMERIC ATTRIBUTES ARE SYNTHETIC
+P017,17,R2 - Specialist batters,Sai Sudharsan,Batsman,Top-order,True,False,False,25,3,74,6,66,94,49,47,69,11.5,REAL PLAYER NAME; ALL NUMERIC ATTRIBUTES ARE SYNTHETIC
+P018,18,R2 - Specialist batters,Devdutt Padikkal,Batsman,Middle-order,True,False,False,28,4,82,18,85,74,97,76,77,12.2,REAL PLAYER NAME; ALL NUMERIC ATTRIBUTES ARE SYNTHETIC
+P019,19,R2 - Specialist batters,Axar Patel,All-rounder,Batting all-rounder,True,True,False,28,10,93,89,73,71,75,87,89,2.3,REAL PLAYER NAME; ALL NUMERIC ATTRIBUTES ARE SYNTHETIC
+P020,20,R2 - Specialist batters,Sanju Samson,Wicketkeeper,Wicketkeeper-batter,True,False,True,26,7,92,0,82,70,84,73,88,12.9,REAL PLAYER NAME; ALL NUMERIC ATTRIBUTES ARE SYNTHETIC
+P021,21,R3 - Specialist bowlers,Arshdeep Singh,Bowler,Death specialist,False,True,False,31,3,27,70,70,77,46,48,67,2.4,REAL PLAYER NAME; ALL NUMERIC ATTRIBUTES ARE SYNTHETIC
+P022,22,R3 - Specialist bowlers,Kuldeep Yadav,Bowler,Leg-spin,False,True,False,28,7,11,95,93,90,64,82,88,8.1,REAL PLAYER NAME; ALL NUMERIC ATTRIBUTES ARE SYNTHETIC
+P023,23,R3 - Specialist bowlers,Yuzvendra Chahal,Bowler,Death specialist,False,True,False,25,11,32,72,86,61,86,83,69,8.2,REAL PLAYER NAME; ALL NUMERIC ATTRIBUTES ARE SYNTHETIC
+P024,24,R3 - Specialist bowlers,Varun Chakravarthy,Bowler,Death specialist,False,True,False,26,3,24,76,70,84,73,45,72,2.0,REAL PLAYER NAME; ALL NUMERIC ATTRIBUTES ARE SYNTHETIC
+P025,25,R3 - Specialist bowlers,Bhuvneshwar Kumar,Bowler,Off-spin,False,True,False,24,10,16,87,80,76,62,77,80,12.0,REAL PLAYER NAME; ALL NUMERIC ATTRIBUTES ARE SYNTHETIC
+P026,26,R3 - Specialist bowlers,T Natarajan,Bowler,Death specialist,False,True,False,33,6,11,87,74,84,63,48,80,6.6,REAL PLAYER NAME; ALL NUMERIC ATTRIBUTES ARE SYNTHETIC
+P027,27,R3 - Specialist bowlers,Avesh Khan,Bowler,Swing,False,True,False,27,7,24,70,68,68,74,53,66,1.4,REAL PLAYER NAME; ALL NUMERIC ATTRIBUTES ARE SYNTHETIC
+P028,28,R3 - Specialist bowlers,Mukesh Kumar,Bowler,Leg-spin,False,True,False,25,8,36,83,78,76,54,73,78,3.5,REAL PLAYER NAME; ALL NUMERIC ATTRIBUTES ARE SYNTHETIC
+P029,29,R3 - Specialist bowlers,Washington Sundar,All-rounder,Bowling all-rounder,True,True,False,34,6,71,93,67,55,91,57,80,12.8,REAL PLAYER NAME; ALL NUMERIC ATTRIBUTES ARE SYNTHETIC
+P030,30,R3 - Specialist bowlers,Ishan Kishan,Wicketkeeper,Wicketkeeper-batter,True,False,True,27,4,66,0,92,94,98,56,74,7.1,REAL PLAYER NAME; ALL NUMERIC ATTRIBUTES ARE SYNTHETIC
+P031,31,R4 - All-rounder showcase,Prithvi Shaw,Batsman,Finisher,True,False,False,28,10,84,12,77,71,73,80,77,3.3,REAL PLAYER NAME; ALL NUMERIC ATTRIBUTES ARE SYNTHETIC
+P032,32,R4 - All-rounder showcase,Prasidh Krishna,Bowler,Leg-spin,False,True,False,26,2,28,96,63,61,55,53,86,1.2,REAL PLAYER NAME; ALL NUMERIC ATTRIBUTES ARE SYNTHETIC
+P033,33,R4 - All-rounder showcase,Shivam Dube,All-rounder,Seam all-rounder,True,True,False,29,6,91,56,71,58,78,77,73,10.3,REAL PLAYER NAME; ALL NUMERIC ATTRIBUTES ARE SYNTHETIC
+P034,34,R4 - All-rounder showcase,Nitish Kumar Reddy,All-rounder,Spin all-rounder,True,True,False,28,5,85,58,84,63,60,65,72,14.8,REAL PLAYER NAME; ALL NUMERIC ATTRIBUTES ARE SYNTHETIC
+P035,35,R4 - All-rounder showcase,Riyan Parag,All-rounder,Seam all-rounder,True,True,False,31,5,76,71,72,58,83,83,73,14.1,REAL PLAYER NAME; ALL NUMERIC ATTRIBUTES ARE SYNTHETIC
+P036,36,R4 - All-rounder showcase,Krunal Pandya,All-rounder,Spin all-rounder,True,True,False,29,8,71,71,69,76,97,50,71,8.3,REAL PLAYER NAME; ALL NUMERIC ATTRIBUTES ARE SYNTHETIC
+P037,37,R4 - All-rounder showcase,Shardul Thakur,All-rounder,Bowling all-rounder,True,True,False,32,4,90,78,83,72,56,52,83,12.5,REAL PLAYER NAME; ALL NUMERIC ATTRIBUTES ARE SYNTHETIC
+P038,38,R4 - All-rounder showcase,Venkatesh Iyer,All-rounder,Seam all-rounder,True,True,False,32,8,83,89,83,76,76,88,85,12.6,REAL PLAYER NAME; ALL NUMERIC ATTRIBUTES ARE SYNTHETIC
+P039,39,R4 - All-rounder showcase,Vijay Shankar,All-rounder,Seam all-rounder,True,True,False,28,9,75,91,74,58,52,81,81,13.0,REAL PLAYER NAME; ALL NUMERIC ATTRIBUTES ARE SYNTHETIC
+P040,40,R4 - All-rounder showcase,Shahbaz Ahmed,All-rounder,Bowling all-rounder,True,True,False,33,6,63,84,95,82,86,81,75,4.3,REAL PLAYER NAME; ALL NUMERIC ATTRIBUTES ARE SYNTHETIC
+P041,41,R5 - Wicketkeeper showcase,Ajinkya Rahane,Batsman,Top-order,True,False,False,28,8,93,7,77,84,45,49,84,9.8,REAL PLAYER NAME; ALL NUMERIC ATTRIBUTES ARE SYNTHETIC
+P042,42,R5 - Wicketkeeper showcase,Harshit Rana,Bowler,Fast,False,True,False,25,11,32,71,67,78,73,67,68,1.5,REAL PLAYER NAME; ALL NUMERIC ATTRIBUTES ARE SYNTHETIC
+P043,43,R5 - Wicketkeeper showcase,Abhishek Sharma,All-rounder,Batting all-rounder,True,True,False,27,11,81,72,88,71,90,52,77,14.9,REAL PLAYER NAME; ALL NUMERIC ATTRIBUTES ARE SYNTHETIC
+P044,44,R5 - Wicketkeeper showcase,KL Rahul,Wicketkeeper,Wicketkeeper-batter,True,False,True,27,5,82,2,89,91,64,87,83,4.9,REAL PLAYER NAME; ALL NUMERIC ATTRIBUTES ARE SYNTHETIC
+P045,45,R5 - Wicketkeeper showcase,Jitesh Sharma,Wicketkeeper,Wicketkeeper-batter,True,False,True,30,5,81,1,66,64,79,46,77,13.0,REAL PLAYER NAME; ALL NUMERIC ATTRIBUTES ARE SYNTHETIC
+P046,46,R5 - Wicketkeeper showcase,Dhruv Jurel,Wicketkeeper,Middle-order keeper,True,False,True,28,7,93,0,82,76,56,68,88,11.4,REAL PLAYER NAME; ALL NUMERIC ATTRIBUTES ARE SYNTHETIC
+P047,47,R5 - Wicketkeeper showcase,Wriddhiman Saha,Wicketkeeper,Wicketkeeper-batter,True,False,True,29,7,92,1,81,55,75,89,86,3.0,REAL PLAYER NAME; ALL NUMERIC ATTRIBUTES ARE SYNTHETIC
+P048,48,R5 - Wicketkeeper showcase,Dinesh Karthik,Wicketkeeper,Wicketkeeper-batter,True,False,True,34,9,75,2,62,66,63,72,72,6.1,REAL PLAYER NAME; ALL NUMERIC ATTRIBUTES ARE SYNTHETIC
+P049,49,R5 - Wicketkeeper showcase,KS Bharat,Wicketkeeper,Wicketkeeper-batter,True,False,True,30,4,70,5,75,86,94,84,74,8.2,REAL PLAYER NAME; ALL NUMERIC ATTRIBUTES ARE SYNTHETIC
+P050,50,R5 - Wicketkeeper showcase,Prabhsimran Singh,Wicketkeeper,Middle-order keeper,True,False,True,23,9,74,0,84,76,84,69,76,2.4,REAL PLAYER NAME; ALL NUMERIC ATTRIBUTES ARE SYNTHETIC
+P051,51,R6 - Experienced performers,Mayank Agarwal,Batsman,Opener,True,False,False,38,10,83,12,81,83,58,88,77,9.9,REAL PLAYER NAME; ALL NUMERIC ATTRIBUTES ARE SYNTHETIC
+P052,52,R6 - Experienced performers,Manish Pandey,Batsman,Middle-order,True,False,False,35,17,87,13,79,88,95,67,80,7.4,REAL PLAYER NAME; ALL NUMERIC ATTRIBUTES ARE SYNTHETIC
+P053,53,R6 - Experienced performers,Karun Nair,Batsman,Top-order,True,False,False,32,11,92,4,64,67,93,74,81,3.0,REAL PLAYER NAME; ALL NUMERIC ATTRIBUTES ARE SYNTHETIC
+P054,54,R6 - Experienced performers,Rahul Tripathi,Batsman,Top-order,True,False,False,38,17,96,7,68,55,88,61,84,13.1,REAL PLAYER NAME; ALL NUMERIC ATTRIBUTES ARE SYNTHETIC
+P055,55,R6 - Experienced performers,Mayank Yadav,Bowler,Off-spin,False,True,False,37,11,32,78,65,88,80,69,74,3.5,REAL PLAYER NAME; ALL NUMERIC ATTRIBUTES ARE SYNTHETIC
+P056,56,R6 - Experienced performers,Sandeep Sharma,Bowler,Fast,False,True,False,34,14,19,70,74,57,87,50,65,11.9,REAL PLAYER NAME; ALL NUMERIC ATTRIBUTES ARE SYNTHETIC
+P057,57,R6 - Experienced performers,Khaleel Ahmed,Bowler,Fast-medium,False,True,False,38,17,26,93,72,62,49,67,84,13.4,REAL PLAYER NAME; ALL NUMERIC ATTRIBUTES ARE SYNTHETIC
+P058,58,R6 - Experienced performers,Harshal Patel,Bowler,Leg-spin,False,True,False,38,10,23,73,68,70,85,69,68,4.2,REAL PLAYER NAME; ALL NUMERIC ATTRIBUTES ARE SYNTHETIC
+P059,59,R6 - Experienced performers,Ramandeep Singh,All-rounder,Seam all-rounder,True,True,False,35,11,62,66,85,61,59,85,65,11.8,REAL PLAYER NAME; ALL NUMERIC ATTRIBUTES ARE SYNTHETIC
+P060,60,R6 - Experienced performers,N Jagadeesan,Wicketkeeper,Finisher-keeper,True,False,True,32,18,72,3,67,94,72,69,73,10.5,REAL PLAYER NAME; ALL NUMERIC ATTRIBUTES ARE SYNTHETIC
+P061,61,R7 - Emerging / young prospects,Abhimanyu Easwaran,Batsman,Middle-order,True,False,False,20,0,86,9,67,89,88,86,78,9.9,REAL PLAYER NAME; ALL NUMERIC ATTRIBUTES ARE SYNTHETIC
+P062,62,R7 - Emerging / young prospects,Sarfaraz Khan,Batsman,Finisher,True,False,False,24,0,84,17,92,80,60,72,79,2.3,REAL PLAYER NAME; ALL NUMERIC ATTRIBUTES ARE SYNTHETIC
+P063,63,R7 - Emerging / young prospects,Shashank Singh,Batsman,Finisher,True,False,False,25,4,76,16,73,82,95,73,71,2.5,REAL PLAYER NAME; ALL NUMERIC ATTRIBUTES ARE SYNTHETIC
+P064,64,R7 - Emerging / young prospects,Ravi Bishnoi,Bowler,Fast-medium,False,True,False,24,2,34,95,82,66,67,90,87,1.7,REAL PLAYER NAME; ALL NUMERIC ATTRIBUTES ARE SYNTHETIC
+P065,65,R7 - Emerging / young prospects,Umran Malik,Bowler,Fast,False,True,False,24,1,40,92,91,81,79,56,87,2.2,REAL PLAYER NAME; ALL NUMERIC ATTRIBUTES ARE SYNTHETIC
+P066,66,R7 - Emerging / young prospects,Umesh Yadav,Bowler,Leg-spin,False,True,False,21,0,10,81,67,69,71,67,73,2.8,REAL PLAYER NAME; ALL NUMERIC ATTRIBUTES ARE SYNTHETIC
+P067,67,R7 - Emerging / young prospects,Deepak Hooda,All-rounder,Seam all-rounder,True,True,False,22,0,71,81,68,57,47,87,75,8.9,REAL PLAYER NAME; ALL NUMERIC ATTRIBUTES ARE SYNTHETIC
+P068,68,R7 - Emerging / young prospects,Anuj Rawat,Wicketkeeper,Wicketkeeper-batter,True,False,True,20,2,82,4,79,85,48,84,80,7.5,REAL PLAYER NAME; ALL NUMERIC ATTRIBUTES ARE SYNTHETIC
+P069,69,R7 - Emerging / young prospects,Robin Uthappa,Wicketkeeper,Wicketkeeper-opener,True,False,True,23,1,76,5,67,71,55,96,73,6.1,REAL PLAYER NAME; ALL NUMERIC ATTRIBUTES ARE SYNTHETIC
+P070,70,R7 - Emerging / young prospects,Parthiv Patel,Wicketkeeper,Finisher-keeper,True,False,True,21,1,76,2,82,58,74,81,75,3.0,REAL PLAYER NAME; ALL NUMERIC ATTRIBUTES ARE SYNTHETIC
