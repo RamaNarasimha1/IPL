@@ -56,3 +56,20 @@ Run `N = 20` auctions on the same CSV with fresh seeds and verify:
 - One-click quick-bid buttons (`Bid Min`, `+0.50 Cr`, `+1.00 Cr`) for the 5-second shared clock.
 - Pause / clock-speed toggle (`5s` / `10s`) to inspect career stats.
 - Optional **Accelerated Unsold Round** after Round 7 for teams still below 9 players.
+
+---
+
+## 5. Full-Scale IPL Mode (400 Players, 10 Teams, Overseas Caps, Playing 11)
+
+- **Scale:** Expand from 70 players / 7 teams to **400 players / 10 teams** (already supported by `AuctionEngine` for `4–10` teams).
+- **Overseas Rules:**
+  - Add `is_overseas` to the CSV schema, `loader.py`, `Player`, `PublicPlayer`, and `RemainingSupply`.
+  - Enforce `max_overseas_squad = 8` in `Team.can_buy()` and `max_overseas_playing = 4` in Playing-11 selection.
+- **Playing 11 & Squad Rules:**
+  - Set `playing_team_size = 11` with `min_wicketkeepers >= 1`, `<= 4` overseas, and configurable batting/bowling minimums.
+  - Replace brute-force `itertools.combinations` in `select_best_valid_seven` with a fast branch-and-bound / greedy-repair solver for larger squads (`18–25` players).
+- **Bot & RL Scaling:**
+  - Replace the 4-nested loop in `BotPolicy._can_complete_roles` with an `O(1)` role + overseas feasibility check.
+  - Add `is_overseas` and `overseas_slots_left` to `state_features()` and normalize `remaining_players / 400.0`.
+- **UI:** Show `✈ OS` badges on player cards/pool bar, `OS x/8` counters on all 10 franchise cards, and an Accelerated Round fast-forward mode for 400-lot auctions.
+
